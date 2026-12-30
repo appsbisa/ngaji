@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NGAJI App</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+:root{--p:#0f6b52;--b:#12805f;--bg:#f2f5f4;--c:#fff;--t:#172420;--m:#66746f;--l:#e1e8e5;--fs:15px;--ff:Tahoma}
+.dark{--bg:#0f1614;--c:#18221f;--t:#e6eeeb;--m:#93a29c;--l:#2b3833}
+*{box-sizing:border-box;margin:0}body{font:var(--fs) var(--ff),sans-serif;background:var(--bg);color:var(--t)}
+button,input,select{font:inherit;color:inherit;background:var(--c);border:1px solid var(--l);border-radius:8px;padding:8px 12px}button{cursor:pointer}
+.pri{background:var(--b);color:#fff;border-color:var(--b)}
+aside{position:fixed;inset:0 auto 0 0;width:240px;background:linear-gradient(var(--p),color-mix(in srgb,var(--p),#000 40%));color:#fff;display:flex;flex-direction:column;padding:10px;overflow:auto;transition:width .2s}
+aside button{background:none;border:0;color:#fff;text-align:left;white-space:nowrap;padding:11px 12px}aside button.on,aside button:hover{background:#ffffff2b}aside i{width:28px}aside img{width:40px;height:40px;border-radius:50%;background:#fff}
+.brand{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-bottom:8px}.foot{margin-top:auto;display:grid}
+main{margin-left:240px;padding:10px;transition:margin .2s}
+.mini aside{width:64px}.mini main{margin-left:64px}.mini aside span,.mini .brand b,.mini .brand img{display:none}
+.card{background:var(--c);border-radius:10px;padding:10px;box-shadow:0 1px 4px #0001;margin-bottom:10px}
+.bar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:6px}.bar h3{margin-right:auto}
+.wrap{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}th,td{padding:5px 9px;border-bottom:1px solid var(--l);text-align:left}th{color:var(--m);font-size:.85em}tbody tr:nth-child(even){background:#8881}tbody tr{cursor:pointer}.n{text-align:right}
+.ic{padding:3px 8px;color:#fff;border:0;background:#e9970c;margin-left:3px}.ic.x{background:#d62828}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;margin-bottom:10px}.stat{border-left:5px solid var(--b);margin:0;cursor:pointer}.stat b{display:block;font-size:1.5em}
+dialog{margin:auto;border:0;border-radius:12px;padding:16px;width:min(720px,94vw);background:var(--c);color:var(--t)}dialog::backdrop{background:#0008}
+label{display:block;color:var(--m);margin:6px 0 2px}label+input,label+select,.pw input{width:100%}.pw{display:flex;gap:4px}
+#scan{position:fixed;right:18px;bottom:18px;border-radius:30px;padding:14px 20px;box-shadow:0 5px 15px #0005}
+#login{max-width:360px;margin:8vh auto;padding:20px}#login button{width:100%;margin-top:10px}
+@media(max-width:700px){aside,.mini aside{inset:auto 0 0;width:100%;flex-direction:row;background:var(--c);padding:4px;z-index:2}aside button{color:var(--p);text-align:center;font-size:11px;padding:6px 10px}aside i{display:block;width:auto;font-size:20px}aside span,.mini aside span{display:block}.brand{display:none}.foot{margin:0;display:flex}main,.mini main{margin:0;padding:8px 8px 90px}#scan{bottom:80px}.grid{grid-template-columns:1fr 1fr}}
+header{display:none}aside{background:linear-gradient(var(--p),var(--p2))}aside>div{flex-shrink:0}aside button{width:100%}aside em{float:right;font-size:.7em;margin-top:4px}.sub{padding-left:14px}.mini .sub{padding:0}.mini aside em{display:none}.foot{display:grid}th{color:var(--thead)}.ic{background:var(--edit)}.ic.x{background:var(--hapus)}#scan{background:var(--scan);color:#fff;border:0}
+.stat{display:flex;gap:12px;align-items:center;border-left:6px solid var(--k);border-radius:14px;background:linear-gradient(135deg,color-mix(in srgb,var(--k) 9%,var(--c)),var(--c))}.stat>i{width:54px;height:54px;flex:none;display:grid;place-items:center;border-radius:50%;font-size:22px;color:var(--k);background:color-mix(in srgb,var(--k) 16%,var(--c));border:2px solid color-mix(in srgb,var(--k) 35%,var(--c))}.stat span{color:var(--m);text-transform:uppercase;font-size:.85em}
+#sheet{display:grid;grid-template-columns:repeat(auto-fill,86mm);gap:4mm}.id{position:relative;width:86mm;height:54mm;display:flex;gap:4mm;align-items:center;padding:4mm;margin:0;background:#fff;color:#111;border:1px solid #999;border-radius:3mm;break-inside:avoid;overflow:hidden}.id>input{position:absolute;top:6px;right:6px}.id small,.id b{display:block}.id img{max-height:11mm}.id .q img{max-height:none;width:32mm}.id .q canvas{width:32mm}.skip{opacity:.35}
+@media(max-width:700px){header{display:flex;gap:8px;align-items:center;position:sticky;top:0;z-index:3;padding:10px;color:#fff;background:linear-gradient(var(--p),var(--p2))}header b{margin-right:auto}header img{width:48px;height:48px;border-radius:12px;background:#fff}header button{background:#ffffff26;color:#fff;border-color:#ffffff55;padding:11px}
+aside,.mini aside{background:var(--c);overflow:visible;justify-content:space-around;border-top:1px solid var(--l)}aside>div{flex:1;min-width:0}aside .foot{display:none}aside>div>button{padding:4px 0;color:var(--t);overflow:hidden}aside>div>button i{width:48px;height:36px;line-height:36px;margin:auto;border-radius:11px;color:var(--k);background:color-mix(in srgb,var(--k) 15%,var(--c))}aside>div>button span{display:block;overflow:hidden;text-overflow:ellipsis}aside>div>button.on{background:none;color:var(--k);box-shadow:inset 0 3px var(--k);font-weight:bold}aside>div>button.on i{border:2px solid var(--k)}aside em{display:none}
+.sub,.mini .sub{position:fixed;left:8px;right:8px;bottom:80px;padding:8px;display:grid;grid-template-columns:repeat(3,1fr);background:var(--c);border-radius:14px;box-shadow:0 4px 20px #0005}.sub button{color:var(--t)}.sub button.on{background:color-mix(in srgb,var(--k) 15%,var(--c))}.stat>i{width:42px;height:42px;font-size:18px}.stat{gap:8px}#sheet{grid-template-columns:86mm;overflow:auto}}
+@media print{aside,header,#scan,.noprint,.skip{display:none!important}main,.mini main{margin:0;padding:0}body{background:#fff}#sheet{grid-template-columns:86mm 86mm}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}@page{size:A4;margin:10mm}}
+</style></head><body><div id="app"></div><dialog id="dlg"></dialog>
+<script>
+const API='https://script.google.com/macros/s/AKfycbyKoCtR_RPCC-H5re5zTfL89EZ8d3VDjB5QeRo61C6f_mucPGCKG2fNqEcbWHzq1TXCdQ/exec';
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),num=v=>(+v||0).toLocaleString('id-ID'),rp=v=>'Rp '+num(v);
+const today=new Date().toLocaleDateString('sv');
+let token=sessionStorage.t,D,page='dashboard',F={from:today.slice(0,8)+'01',to:today,lok:''},month=today.slice(0,7),chart,scanner;
+const FIELDS={users:'username,nama,password,role,aktif',santri:'nama,kelas_id,lokasi_id,wali,hp,aktif',guru:'nama,hp,lokasi_id,tarif_id,aktif',kelas:'nama,lokasi_id',lokasi:'nama,alamat',tarif:'nama,tarif_per_jam',hadir_santri:'tanggal,jam,santri_id,lokasi_id,status',hadir_guru:'tanggal,guru_id,kelas_id,lokasi_id,masuk,keluar,jam,tarif,total',ngaji:'tanggal,santri_id,guru_id,lokasi_id,kitab,jilid,halaman,baris,keterangan,point',bayar:'tanggal,santri_id,lokasi_id,jenis,bulan,jumlah,keterangan',menu:'label,icon,urut,aktif,induk'};
+const NUM=['tarif_per_jam','jam','tarif','total','jumlah','point'],REF={kelas_id:'kelas',lokasi_id:'lokasi',tarif_id:'tarif',santri_id:'santri',guru_id:'guru'};
+const title=k=>k.replace('_id','').replace(/_/g,' ').replace(/^./,c=>c.toUpperCase());
+const PG='dashboard,hadir_santri,hadir_guru,ngaji,bayar,santri,guru,kelas,lokasi,tarif,laporan,users,setting,menu,akses,kartu'.split(',');
+const groups=()=>D.menu.filter(x=>!PG.includes(x.id));
+const show=(k,v)=>k==='induk'?(D.menu.find(x=>x.id===v)||{}).label||'-':REF[k]?((D.db[REF[k]]||[]).find(x=>x.id===v)||{}).nama||'-':['tarif','total','jumlah','tarif_per_jam'].includes(k)?rp(v):NUM.includes(k)?num(v):v;
+const can=(p,k)=>D.me.role==='admin'||D.akses.some(a=>a.role===D.me.role&&a.page===p&&a[k]==='1');
+
+async function api(action,data){
+  document.body.style.cursor='wait';
+  try{const r=await(await fetch(API,{method:'POST',body:JSON.stringify({action,data,token})})).json();
+    if(!r.ok){if(r.error==='SESI_HABIS')logout();throw new Error(r.error);}return r.data;
+  }finally{document.body.style.cursor='';}
+}
+const run=f=>f().catch(e=>alert(e.message));
+function logout(){sessionStorage.clear();location.reload();}
+async function load(){D=await api('boot');theme();render();}
+const DEF={warna:'#6d28d9',warna2:'#4c1d95',tombol:'#7c3aed',bg:'#f3f4f8',kartu:'#ffffff',teks:'#1f2937',thead:'#6b7280',edit:'#f59e0b',hapus:'#dc2626',scan:'#7c3aed',k1:'#2563eb',k2:'#16a34a',k3:'#0d9488',k4:'#475569',k5:'#7c3aed',k6:'#ea580c'};
+const LABEL={warna:'Sidebar atas / header',warna2:'Sidebar bawah',tombol:'Tombol',bg:'Latar halaman',kartu:'Latar kartu',teks:'Teks',thead:'Judul kolom tabel',edit:'Ikon ubah',hapus:'Ikon hapus',scan:'Tombol scan',k1:'Kartu/ikon 1',k2:'Kartu/ikon 2',k3:'Kartu/ikon 3',k4:'Kartu/ikon 4',k5:'Kartu/ikon 5',k6:'Kartu/ikon 6'};
+function theme(){
+  const s=D.setting,v=k=>/^#[0-9a-f]{6}$/i.test(s[k])?s[k]:DEF[k],light=['bg','kartu','teks'],names={tombol:'b',warna:'p',warna2:'p2',bg:'bg',kartu:'c',teks:'t'};
+  let st=$('#th');if(!st){st=document.createElement('style');st.id='th';document.head.append(st);}
+  const css=a=>a.map(k=>`--${names[k]||k}:${v(k)}`).join(';');
+  st.textContent=`:root{${css(Object.keys(DEF).filter(k=>!light.includes(k)))};--fs:${+s.ukuran||15}px;--ff:${String(s.font||'Tahoma').replace(/[^\w ]/g,'')}}html:not(.dark){${css(light)}}`;
+  document.title=s.nama||'NGAJI App';
+}
+function loginView(){
+  $('#app').innerHTML=`<div id="login" class="card"><h2>NGAJI App</h2><label>Username</label><input id="u"><label>Password</label><div class="pw"><input id="pw" type="password"><button aria-label="Lihat password" onclick="pw.type=pw.type==='password'?'text':'password'"><i class="fa fa-eye"></i></button></div><button class="pri" onclick="run(()=>enter('login',{username:u.value,password:pw.value}))">Masuk</button><button onclick="camera(c=>run(()=>enter('loginQR',{code:c})))"><i class="fa fa-qrcode"></i> Masuk dengan QR</button></div>`;
+}
+async function enter(a,d){token=(await api(a,d)).token;sessionStorage.t=token;await load();}
+
+let open=null;
+function go(id){page=id;open=null;render();}
+function toggle(id,isOpen){open=isOpen?'':id;render();}
+function render(){
+  const s=D.setting,all=D.menu.filter(x=>x.aktif!=='N').sort((a,b)=>a.urut-b.urut),ok=x=>PG.includes(x.id)&&can(x.id,'v');
+  const pages=all.filter(ok);if(!pages.some(x=>x.id===page))page=pages[0]?.id;
+  const gids=groups().map(x=>x.id),hp=matchMedia('(max-width:700px)').matches;
+  const top=all.filter(x=>!PG.includes(x.id)||!gids.includes(x.induk));
+  let n=0;
+  const btn=(x,on,act,extra='')=>`<button title="${esc(x.label)}" class="${on?'on':''}" onclick="${act}"><i class="fa ${esc(x.icon||'fa-folder')}"></i><span>${esc(x.label)}</span>${extra}</button>`;
+  const nav=top.map(x=>{
+    const kids=PG.includes(x.id)?[]:all.filter(k=>k.induk===x.id&&ok(k));
+    if(!kids.length&&!ok(x))return'';
+    const color=`style="--k:var(--k${n++%6+1})"`;
+    if(!kids.length)return`<div ${color}>${btn(x,x.id===page,`go('${esc(x.id)}')`)}</div>`;
+    const has=kids.some(k=>k.id===page),o=open===x.id||(!hp&&open===null&&has);
+    return`<div ${color}>${btn(x,has,`toggle('${esc(x.id)}',${o})`,`<em class="fa fa-chevron-${o?'up':'down'}"></em>`)}${o?`<div class="sub">${kids.map(k=>btn(k,k.id===page,`go('${esc(k.id)}')`)).join('')}</div>`:''}</div>`;
+  }).join('');
+  const logo=s.logo?`<img src="${esc(s.logo)}" alt="Logo">`:'',name=`<b>${esc(s.nama||'NGAJI App')}<br><small>${esc(s.lembaga)}</small></b>`;
+  const dark="document.documentElement.classList.toggle('dark')";
+  $('#app').innerHTML=`<header>${logo}${name}<button aria-label="Gelap atau terang" onclick="${dark}"><i class="fa fa-moon"></i></button><button aria-label="Keluar" onclick="logout()"><i class="fa fa-right-from-bracket"></i></button></header><aside><div class="brand">${logo}${name}<button aria-label="Sembunyikan menu" onclick="document.body.classList.toggle('mini')"><i class="fa fa-angles-left"></i></button></div>${nav}<div class="foot"><button onclick="${dark}"><i class="fa fa-moon"></i><span>Gelap / terang</span></button><button onclick="logout()"><i class="fa fa-right-from-bracket"></i><span>Keluar (${esc(D.me.nama)})</span></button></div></aside><main id="m"></main>${D.me.type==='santri'?'':'<button id="scan" onclick="scanMenu()"><i class="fa fa-qrcode"></i> Scan</button>'}`;
+  if(!page)return;
+  if(page==='dashboard')dashboard();else if(page==='laporan')report();else if(page==='setting')setting();else if(page==='akses')akses();else if(page==='kartu')cards();
+  else table($('#m'),page,page==='menu'?D.menu:D.db[page]);
+}
+
+/* tabel generik */
+function table(el,t,rows,cols,label){
+  const custom=!!cols;cols=cols||FIELDS[t].split(',').filter(c=>c!=='password');let q='',p=0;
+  const box=document.createElement('div');box.className='card';el.append(box);
+  box.innerHTML=`<div class="bar"><h3>${esc(label||title(t))}</h3><input placeholder="Cari data..." aria-label="Cari"><button class="xl"><i class="fa fa-file-excel"></i> Excel</button>${!custom&&can(t,'a')&&D.me.type!=='santri'?'<button class="pri add">+ Tambah</button>':''}</div><div></div>`;
+  const found=()=>rows.filter(r=>cols.map(c=>show(c,r[c])).join(' ').toLowerCase().includes(q));
+  const draw=()=>{const f=found(),last=Math.max(0,Math.ceil(f.length/20)-1),part=f.slice((p=Math.min(p,last))*20,p*20+20),body=box.lastChild;
+    body.innerHTML=`<div class="wrap"><table><thead><tr>${cols.map(c=>`<th class="${NUM.includes(c)?'n':''}">${title(c)}</th>`).join('')}<th></th></tr></thead><tbody>${part.map(r=>`<tr>${cols.map(c=>`<td class="${NUM.includes(c)?'n':''}">${esc(show(c,r[c]))}</td>`).join('')}<td class="n">${custom?'':acts(t,r)}</td></tr>`).join('')||'<tr><td colspan="20">Belum ada data</td></tr>'}</tbody></table></div><div class="bar">${f.length} data, halaman ${p+1}/${last+1}<button class="pv">‹</button><button class="nx">›</button></div>`;
+    body.querySelector('.pv').onclick=()=>{p=Math.max(0,p-1);draw();};body.querySelector('.nx').onclick=()=>{p++;draw();};
+    if(!custom)body.querySelectorAll('tbody tr').forEach((tr,i)=>part[i]&&(tr.onclick=e=>{const k=e.target.closest('button')?.dataset.k;k==='e'?form(t,part[i]):k==='d'?remove(t,part[i].id):detail(t,part[i]);}));
+  };
+  box.querySelector('input').oninput=e=>{q=e.target.value.toLowerCase();p=0;draw();};
+  box.querySelector('.xl').onclick=()=>excel(label||t,found().map(r=>Object.fromEntries(cols.map(c=>[title(c),NUM.includes(c)?+r[c]||0:show(c,r[c])]))));
+  const add=box.querySelector('.add');if(add)add.onclick=()=>form(t,{});
+  draw();
+}
+const acts=(t,r)=>D.me.type==='santri'?'':(can(t,'e')?'<button class="ic" data-k="e" aria-label="Ubah"><i class="fa fa-pen"></i></button>':'')+(can(t,'d')&&!(t==='menu'&&PG.includes(r.id))?'<button class="ic x" data-k="d" aria-label="Hapus"><i class="fa fa-trash"></i></button>':'');
+function excel(name,data){const w=XLSX.utils.book_new();XLSX.utils.book_append_sheet(w,XLSX.utils.json_to_sheet(data),'Data');XLSX.writeFile(w,name+'.xlsx');}
+function modal(h){dlg.innerHTML=h+'<p class="bar"><button onclick="dlg.close()">Tutup</button></p>';if(!dlg.open)dlg.showModal();}
+function form(t,r){
+  const input=k=>{
+    let o=k==='induk'?[['','-'],...groups().filter(x=>x.id!==r.id).map(x=>[x.id,x.label])]:REF[k]?D.db[REF[k]].map(x=>[x.id,x.nama]):k==='aktif'?[['Y','Ya'],['N','Tidak']]:k==='role'?D.roles.filter(x=>x!=='admin'||D.me.role==='admin').map(x=>[x,x]):k==='point'?[...Array(10)].map((_,i)=>[i+1,i+1]):null;
+    const v=r[k]??(k==='tanggal'?today:'');
+    if(o)return `<select name="${k}">${o.map(([a,b])=>`<option value="${esc(a)}" ${a==v?'selected':''}>${esc(b)}</option>`).join('')}</select>`;
+    return `<input name="${k}" value="${esc(v)}" type="${k==='password'?'password':k==='tanggal'?'date':k==='bulan'?'month':NUM.includes(k)?'number':'text'}" step="any">`;
+  };
+  modal(`<h3>${r.id?'Ubah':'Tambah'} ${title(t)}</h3><form id="f">${FIELDS[t].split(',').map(k=>`<label>${title(k)}</label>${input(k)}`).join('')}<p><button class="pri">Simpan</button></p></form>`);
+  f.onsubmit=e=>{e.preventDefault();const b=e.submitter;b.disabled=true;run(async()=>{await api('save',{table:t,row:{...Object.fromEntries(new FormData(f)),id:r.id}});dlg.close();await load();}).finally(()=>b.disabled=false);};
+}
+function remove(t,id){if(confirm('Hapus data ini?'))run(async()=>{await api('del',{table:t,id});dlg.close();await load();});}
+function detail(t,r){
+  modal(`<h3>Detail ${title(t)}</h3><table>${FIELDS[t].split(',').filter(k=>k!=='password').map(k=>`<tr><th>${title(k)}</th><td>${esc(show(k,r[k]))}</td></tr>`).join('')}</table><div id="qr" style="margin:10px 0;background:#fff;padding:8px;width:max-content"></div><div class="bar" id="ac">${acts(t,r)}</div><div id="kid"></div>`);
+  if(r.qr)new QRCode($('#qr'),{text:r.qr,width:160,height:160});else $('#qr').remove();
+  $('#ac').onclick=e=>{const k=e.target.closest('button')?.dataset.k;if(k)k==='e'?form(t,r):remove(t,r.id);};
+  const key={santri:'santri_id',guru:'guru_id',kelas:'kelas_id',lokasi:'lokasi_id',tarif:'tarif_id'}[t];
+  if(key)Object.keys(FIELDS).forEach(c=>{if(c===t||!FIELDS[c].split(',').includes(key)||!can(c,'v'))return;const rows=D.db[c].filter(x=>x[key]===r.id);if(rows.length)table($('#kid'),c,rows,FIELDS[c].split(',').filter(x=>x!==key).slice(0,5));});
+}
+
+const inF=r=>(!F.lok||r.lokasi_id===F.lok)&&(!r.tanggal||r.tanggal>=F.from&&r.tanggal<=F.to);
+const sum=(a,k)=>a.reduce((s,r)=>s+(+r[k]||0),0);
+function dashboard(){
+  const g=n=>(D.db[n]||[]).filter(inF),hs=g('hadir_santri'),hg=g('hadir_guru'),ng=g('ngaji'),by=g('bayar');
+  m.innerHTML=`<div class="bar card"><h3>Dashboard</h3><input type="date" data-f="from" value="${F.from}"><input type="date" data-f="to" value="${F.to}"><select data-f="lok"><option value="">Semua lokasi</option>${D.db.lokasi.map(l=>`<option value="${l.id}" ${F.lok===l.id?'selected':''}>${esc(l.nama)}</option>`).join('')}</select></div><div class="grid">${[['santri','Santri aktif',g('santri').filter(x=>x.aktif!=='N').length],['guru','Guru',g('guru').length],['hadir_santri','Kehadiran santri',hs.length],['hadir_guru','Jam mengajar',num(sum(hg,'jam'))],['ngaji','Setoran ngaji',ng.length],['bayar','Pembayaran',rp(sum(by,'jumlah'))]].filter(x=>can(x[0],'v')).map(([p,l,v],i)=>`<div class="card stat" style="--k:var(--k${i+1})" onclick="go('${p}')"><i class="fa ${esc(D.menu.find(x=>x.id===p)?.icon||'fa-user-graduate')}"></i><div><span>${l}</span><b>${v}</b></div></div>`).join('')}</div><div class="card"><canvas id="ch" height="80"></canvas></div>`;
+  m.querySelectorAll('[data-f]').forEach(e=>e.onchange=()=>{F[e.dataset.f]=e.value;dashboard();});
+  const days=[...new Set([...hs,...ng].map(x=>x.tanggal))].sort();
+  chart?.destroy();chart=new Chart(ch,{type:'bar',data:{labels:days,datasets:[['Hadir santri',hs,'#12805f'],['Ngaji',ng,'#e9970c']].map(([label,a,c])=>({label,backgroundColor:c,data:days.map(d=>a.filter(x=>x.tanggal===d).length)}))}});
+  table(m,'monitoring',D.db.lokasi.filter(l=>!F.lok||l.id===F.lok).map(l=>{const c=a=>a.filter(x=>x.lokasi_id===l.id);return{lokasi:l.nama,santri:c(D.db.santri).length,hadir:c(hs).length,jam_guru:sum(c(hg),'jam'),ngaji:c(ng).length,pembayaran:rp(sum(c(by),'jumlah'))};}),['lokasi','santri','hadir','jam_guru','ngaji','pembayaran'],'Monitoring lokasi');
+}
+function report(){
+  m.innerHTML=`<div class="bar card"><h3>Laporan bulanan</h3><input type="month" value="${month}" onchange="month=this.value;report()"></div>`;
+  const g=(n,k,id)=>D.db[n].filter(r=>r[k]===id&&r.tanggal.startsWith(month));
+  table(m,'rekap',D.db.santri.map(s=>{const n=g('ngaji','santri_id',s.id);return{nama:s.nama,lokasi:show('lokasi_id',s.lokasi_id),hadir:g('hadir_santri','santri_id',s.id).length,setoran:n.length,point:sum(n,'point'),bayar:rp(sum(g('bayar','santri_id',s.id),'jumlah'))};}),['nama','lokasi','hadir','setoran','point','bayar'],'Rekap santri '+month);
+  if(D.me.type!=='santri')table(m,'rekap',D.db.guru.map(x=>{const h=g('hadir_guru','guru_id',x.id);return{nama:x.nama,sesi:h.length,jam:sum(h,'jam'),tarif_mengajar:show('tarif_id',x.tarif_id),honor:rp(sum(h,'total'))};}),['nama','sesi','jam','tarif_mengajar','honor'],'Rekap guru '+month);
+}
+function setting(){
+  const s=D.setting;let logo=s.logo||'';
+  m.innerHTML=`<div class="card" style="max-width:640px"><h3>Setting aplikasi</h3><label>Nama aplikasi</label><input id="s_nama" value="${esc(s.nama||'NGAJI App')}"><label>Nama lembaga</label><input id="s_lembaga" value="${esc(s.lembaga)}"><label>Jenis huruf</label><select id="s_font">${['Tahoma','Arial','Verdana','Georgia','Trebuchet MS'].map(x=>`<option ${s.font===x?'selected':''}>${x}</option>`).join('')}</select><label>Ukuran huruf</label><input id="s_ukuran" type="number" min="12" max="20" value="${+s.ukuran||15}"><label>Logo</label><input type="file" id="lg" accept="image/*"><h4>Warna</h4><div class="grid">${Object.keys(DEF).map(k=>`<div><label>${LABEL[k]}</label><input type="color" id="s_${k}" value="${esc(s[k]||DEF[k])}"></div>`).join('')}</div><div class="bar"><button id="rs">Warna default</button><button class="pri" id="sv">Simpan</button></div></div>`;
+  lg.onchange=()=>{const i=new Image();i.onload=()=>{const c=document.createElement('canvas');c.width=c.height=96;c.getContext('2d').drawImage(i,0,0,96,96);logo=c.toDataURL('image/png');};i.src=URL.createObjectURL(lg.files[0]);};
+  rs.onclick=()=>Object.keys(DEF).forEach(k=>$('#s_'+k).value=DEF[k]);
+  sv.onclick=()=>{sv.disabled=true;run(async()=>{for(const k of ['nama','lembaga','font','ukuran','logo',...Object.keys(DEF)]){const value=k==='logo'?logo:$('#s_'+k).value;if(value!==(s[k]||''))await api('save',{table:'setting',row:{id:k,value}});}await load();}).finally(()=>sv.disabled=false);};
+}
+let KF={t:'santri',lok:'',kls:'',q:''},off=new Set();
+function cards(){
+  const opt=(list,sel,all)=>`<option value="">${all}</option>`+list.map(x=>`<option value="${esc(x.id)}" ${sel===x.id?'selected':''}>${esc(x.nama)}</option>`).join('');
+  m.innerHTML=`<div class="card noprint"><div class="bar"><h3>Cetak kartu QR</h3><select data-f="t">${['santri','guru','kelas'].map(x=>`<option value="${x}" ${KF.t===x?'selected':''}>${title(x)}</option>`).join('')}</select><select data-f="lok">${opt(D.db.lokasi,KF.lok,'Semua lokasi')}</select>${KF.t==='santri'?`<select data-f="kls">${opt(D.db.kelas,KF.kls,'Semua kelas')}</select>`:''}<input data-f="q" placeholder="Cari nama..." value="${esc(KF.q)}"><button id="all">Pilih / kosongkan semua</button><button class="pri" onclick="print()"><i class="fa fa-print"></i> Cetak</button></div><div id="count"></div></div><div id="sheet"></div>`;
+  const list=D.db[KF.t].filter(x=>x.qr&&x.aktif!=='N'&&(!KF.lok||x.lokasi_id===KF.lok)&&(KF.t!=='santri'||!KF.kls||x.kelas_id===KF.kls)&&x.nama.toLowerCase().includes(KF.q.toLowerCase()));
+  const tally=()=>count.textContent=list.filter(x=>!off.has(x.id)).length+' dari '+list.length+' kartu dipilih';
+  list.forEach(x=>{
+    const el=document.createElement('label');el.className='id'+(off.has(x.id)?' skip':'');
+    el.innerHTML=`<input type="checkbox" class="noprint" ${off.has(x.id)?'':'checked'}><div class="q"></div><div>${D.setting.logo?`<img src="${esc(D.setting.logo)}" alt="">`:''}<small>${esc(D.setting.lembaga||D.setting.nama||'NGAJI App')}</small><b>${esc(x.nama)}</b><small>Kartu ${KF.t}${x.kelas_id?', '+esc(show('kelas_id',x.kelas_id)):''}<br>${esc(show('lokasi_id',x.lokasi_id))}</small></div>`;
+    sheet.append(el);new QRCode(el.querySelector('.q'),{text:x.qr,width:120,height:120});
+    el.querySelector('input').onchange=e=>{off[e.target.checked?'delete':'add'](x.id);el.classList.toggle('skip',!e.target.checked);tally();};
+  });
+  tally();
+  all.onclick=()=>{const none=list.every(x=>off.has(x.id));list.forEach(x=>off[none?'delete':'add'](x.id));cards();};
+  m.querySelectorAll('[data-f]').forEach(e=>e.onchange=()=>{KF[e.dataset.f]=e.value;cards();});
+}
+function akses(role=D.roles[1]){
+  m.innerHTML=`<div class="card"><div class="bar"><h3>Hak akses dan tampilan menu</h3><select onchange="akses(this.value)">${D.roles.slice(1).map(r=>`<option ${r===role?'selected':''}>${r}</option>`).join('')}</select></div><div class="wrap"><table><tr><th>Menu</th><th>Lihat</th><th>Tambah</th><th>Ubah</th><th>Hapus</th></tr>${D.menu.filter(p=>PG.includes(p.id)).map(p=>`<tr><td>${esc(p.label)}</td>${['v','a','e','d'].map(k=>`<td><input type="checkbox" aria-label="${k} ${esc(p.label)}" data-p="${p.id}" data-k="${k}" ${D.akses.some(a=>a.role===role&&a.page===p.id&&a[k]==='1')?'checked':''} ${['setting','menu','akses'].includes(p.id)?'disabled':''}></td>`).join('')}</tr>`).join('')}</table></div></div>`;
+  m.querySelectorAll('[data-p]').forEach(c=>c.onchange=()=>run(async()=>{const p=c.dataset.p,id=role+'_'+p,row=D.akses.find(a=>a.id===id)||{id,role,page:p,v:'0',a:'0',e:'0',d:'0'};c.disabled=true;row[c.dataset.k]=c.checked?'1':'0';await api('save',{table:'akses',row});if(!D.akses.includes(row))D.akses.push(row);c.disabled=false;}));
+}
+
+/* scan */
+function camera(done){
+  modal('<h3>Arahkan kamera ke QR</h3><div id="cam"></div>');
+  scanner=new Html5Qrcode('cam');let hit=false;
+  const started=scanner.start({facingMode:'environment'},{fps:10,qrbox:220},async code=>{if(hit)return;hit=true;await scanner.stop();scanner=null;dlg.close();done(code);}).catch(e=>alert('Kamera gagal: '+e));
+  dlg.onclose=async()=>{dlg.onclose=null;await started;if(scanner?.isScanning)scanner.stop();};
+}
+const next=f=>setTimeout(f,300);
+function scanMenu(){
+  modal(`<h3>Pilih aksi scan</h3><div class="grid">${[['hadir_santri','Kehadiran santri','s'],['hadir_guru','Kehadiran guru','g'],['ngaji','Ngaji','n'],['bayar','Pembayaran','b']].filter(x=>can(x[0],'a')).map(([p,l,k])=>`<button class="pri" onclick="doScan('${k}')">${l}</button>`).join('')}</div>`);
+}
+function doScan(k){
+  dlg.close();
+  const send=d=>run(async()=>{alert(await api('scan',d));await load();});
+  next(()=>camera(code=>{
+    if(k==='s')return send({mode:'santri',code});
+    if(k==='g')return next(()=>{alert('Sekarang scan QR kelas');camera(kelas=>send({mode:'guru',code,kelas}));});
+    run(async()=>{const id=await api('scan',{mode:'cari',code}),s=D.db.santri.find(x=>x.id===id);
+    form(k==='n'?'ngaji':'bayar',{santri_id:id,lokasi_id:s?.lokasi_id,guru_id:D.me.type==='guru'?D.me.id:undefined});});
+  }));
+}
+token?run(load):loginView();
+</script></body></html>
